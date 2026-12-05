@@ -1,0 +1,701 @@
+{
+  "id": "b4341aff-c9c7-435f-be1e-4b5ff73f13a6",
+  "prevId": "4d57f05d-93f0-441d-9e99-36b291e7dd5a",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "website.contact_enquiries": {
+      "name": "contact_enquiries",
+      "schema": "website",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "contact_enquiries_id_seq",
+            "schema": "website",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "reference_no": {
+          "name": "reference_no",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "website.format_reference('LW-CE-', nextval('website.contact_enquiry_ref_seq'))"
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone_number": {
+          "name": "phone_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_name": {
+          "name": "company_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "enquiry_type": {
+          "name": "enquiry_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject": {
+          "name": "subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "message": {
+          "name": "message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consent_at": {
+          "name": "consent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_page": {
+          "name": "source_page",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "contact_enquiries_created_at_idx": {
+          "name": "contact_enquiries_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "contact_enquiries_status_idx": {
+          "name": "contact_enquiries_status_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "contact_enquiries_reference_no_unique": {
+          "name": "contact_enquiries_reference_no_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reference_no"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "contact_enquiries_status_check": {
+          "name": "contact_enquiries_status_check",
+          "value": "\"status\" in ('new', 'contacted', 'closed')"
+        },
+        "contact_enquiries_enquiry_type_check": {
+          "name": "contact_enquiries_enquiry_type_check",
+          "value": "\"enquiry_type\" in ('PRODUCT_ENQUIRY', 'CUSTOM_PRODUCT_DEVELOPMENT', 'TECHNOLOGY_SERVICES', 'BUSINESS_COLLABORATION', 'TECHNICAL_SUPPORT', 'CAREER_OPPORTUNITIES', 'OTHER')"
+        },
+        "contact_enquiries_subject_length_check": {
+          "name": "contact_enquiries_subject_length_check",
+          "value": "char_length(\"subject\") between 3 and 150"
+        },
+        "contact_enquiries_full_name_length_check": {
+          "name": "contact_enquiries_full_name_length_check",
+          "value": "char_length(\"full_name\") between 2 and 100"
+        },
+        "contact_enquiries_email_length_check": {
+          "name": "contact_enquiries_email_length_check",
+          "value": "char_length(\"email\") <= 254"
+        },
+        "contact_enquiries_phone_number_digits_check": {
+          "name": "contact_enquiries_phone_number_digits_check",
+          "value": "\"phone_number\" ~ '^[0-9]{6,14}$'"
+        },
+        "contact_enquiries_company_name_length_check": {
+          "name": "contact_enquiries_company_name_length_check",
+          "value": "char_length(\"company_name\") between 2 and 150"
+        },
+        "contact_enquiries_message_length_check": {
+          "name": "contact_enquiries_message_length_check",
+          "value": "char_length(\"message\") between 10 and 2000"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "website.demo_requests": {
+      "name": "demo_requests",
+      "schema": "website",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "demo_requests_id_seq",
+            "schema": "website",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "reference_no": {
+          "name": "reference_no",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "website.format_reference('LW-DR-', nextval('website.demo_request_ref_seq'))"
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_email": {
+          "name": "work_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "phone_number": {
+          "name": "phone_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "company_name": {
+          "name": "company_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "preferred_date": {
+          "name": "preferred_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "business_requirements": {
+          "name": "business_requirements",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "additional_comments": {
+          "name": "additional_comments",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "consent_at": {
+          "name": "consent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_page": {
+          "name": "source_page",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "demo_requests_created_at_idx": {
+          "name": "demo_requests_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "demo_requests_status_idx": {
+          "name": "demo_requests_status_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "demo_requests_duplicate_idx": {
+          "name": "demo_requests_duplicate_idx",
+          "columns": [
+            {
+              "expression": "lower(\"work_email\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "demo_requests_reference_no_unique": {
+          "name": "demo_requests_reference_no_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reference_no"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "demo_requests_status_check": {
+          "name": "demo_requests_status_check",
+          "value": "\"status\" in ('new', 'contacted', 'closed')"
+        },
+        "demo_requests_phone_pair_check": {
+          "name": "demo_requests_phone_pair_check",
+          "value": "(\"website\".\"demo_requests\".\"country_code\" is null) = (\"website\".\"demo_requests\".\"phone_number\" is null)"
+        },
+        "demo_requests_full_name_length_check": {
+          "name": "demo_requests_full_name_length_check",
+          "value": "char_length(\"full_name\") between 2 and 100"
+        },
+        "demo_requests_email_length_check": {
+          "name": "demo_requests_email_length_check",
+          "value": "char_length(\"work_email\") <= 254"
+        },
+        "demo_requests_phone_number_digits_check": {
+          "name": "demo_requests_phone_number_digits_check",
+          "value": "\"phone_number\" ~ '^[0-9]{6,14}$'"
+        },
+        "demo_requests_company_name_length_check": {
+          "name": "demo_requests_company_name_length_check",
+          "value": "char_length(\"company_name\") between 2 and 150"
+        },
+        "demo_requests_country_code_check": {
+          "name": "demo_requests_country_code_check",
+          "value": "\"country_code\" in ('+91', '+33', '+1', '+44', '+971', '+61', '+65', '+49')"
+        },
+        "demo_requests_business_requirements_length_check": {
+          "name": "demo_requests_business_requirements_length_check",
+          "value": "char_length(\"business_requirements\") <= 2000"
+        },
+        "demo_requests_additional_comments_length_check": {
+          "name": "demo_requests_additional_comments_length_check",
+          "value": "char_length(\"additional_comments\") <= 1000"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "website.job_applications": {
+      "name": "job_applications",
+      "schema": "website",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "job_applications_id_seq",
+            "schema": "website",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "reference_no": {
+          "name": "reference_no",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "website.format_reference('LW-JA-', nextval('website.job_application_ref_seq'))"
+        },
+        "full_name": {
+          "name": "full_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone_number": {
+          "name": "phone_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "job_slug": {
+          "name": "job_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resume_file_name": {
+          "name": "resume_file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resume_mime_type": {
+          "name": "resume_mime_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resume_size_bytes": {
+          "name": "resume_size_bytes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resume_data": {
+          "name": "resume_data",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consent_at": {
+          "name": "consent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_page": {
+          "name": "source_page",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "job_applications_created_at_idx": {
+          "name": "job_applications_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "job_applications_status_idx": {
+          "name": "job_applications_status_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "job_applications_reference_no_unique": {
+          "name": "job_applications_reference_no_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "reference_no"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "job_applications_status_check": {
+          "name": "job_applications_status_check",
+          "value": "\"status\" in ('new', 'contacted', 'closed')"
+        },
+        "job_applications_job_slug_check": {
+          "name": "job_applications_job_slug_check",
+          "value": "\"job_slug\" in ('full-stack-developer', 'mobile-app-developer', 'qa-engineer', 'ui-ux-designer', 'general')"
+        },
+        "job_applications_resume_mime_type_check": {
+          "name": "job_applications_resume_mime_type_check",
+          "value": "\"resume_mime_type\" in ('application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')"
+        },
+        "job_applications_resume_size_check": {
+          "name": "job_applications_resume_size_check",
+          "value": "\"resume_size_bytes\" between 1 and 5242880"
+        },
+        "job_applications_resume_file_name_length_check": {
+          "name": "job_applications_resume_file_name_length_check",
+          "value": "char_length(\"resume_file_name\") <= 200"
+        },
+        "job_applications_full_name_length_check": {
+          "name": "job_applications_full_name_length_check",
+          "value": "char_length(\"full_name\") between 2 and 100"
+        },
+        "job_applications_email_length_check": {
+          "name": "job_applications_email_length_check",
+          "value": "char_length(\"email\") <= 254"
+        },
+        "job_applications_phone_number_digits_check": {
+          "name": "job_applications_phone_number_digits_check",
+          "value": "\"phone_number\" ~ '^[0-9]{6,14}$'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "website": "website"
+  },
+  "sequences": {
+    "website.contact_enquiry_ref_seq": {
+      "name": "contact_enquiry_ref_seq",
+      "schema": "website",
+      "increment": "1",
+      "startWith": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "cache": "1",
+      "cycle": false
+    },
+    "website.demo_request_ref_seq": {
+      "name": "demo_request_ref_seq",
+      "schema": "website",
+      "increment": "1",
+      "startWith": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "cache": "1",
+      "cycle": false
+    },
+    "website.job_application_ref_seq": {
+      "name": "job_application_ref_seq",
+      "schema": "website",
+      "increment": "1",
+      "startWith": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "cache": "1",
+      "cycle": false
+    }
+  },
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
